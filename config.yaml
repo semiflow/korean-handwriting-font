@@ -1,0 +1,65 @@
+# Korean Handwriting Font — pipeline config
+
+font:
+  family_name: "MyHandwriting"
+  style_name: "Regular"
+  version: "0.1"
+  copyright: "(c) Me"
+  units_per_em: 1000        # standard for TTF
+  ascender: 800
+  descender: -200
+  cap_height: 700
+  x_height: 500
+  default_advance: 1000     # square advance width
+
+template:
+  page_size: "A4"           # A4 portrait
+  cell_size_mm: 22          # each glyph cell side length
+  cell_padding_mm: 2        # padding inside cell
+  cols: 7                   # cells per row
+  margin_mm: 15
+  baseline_ratio: 0.75      # baseline from top (0..1) inside cell
+  guide_color: "#cccccc"
+  label_font_size: 6
+
+scan:
+  # Corner fiducial markers (filled squares) at template corners — used for alignment.
+  marker_size_mm: 5
+  binarize_block_size: 31
+  binarize_C: 10
+  min_ink_ratio: 0.005      # ignore near-empty cells
+
+normalize:
+  out_size: 512             # working bitmap edge length before vectorization
+  margin_ratio: 0.10        # whitespace around inked content
+  binarize_threshold: 128
+
+vectorize:
+  # path to potrace.exe. Set to "potrace" if it's on PATH.
+  potrace_path: "potrace"
+  turdsize: 2               # potrace: suppress speckles
+  alphamax: 1.0             # potrace: corner smoothness
+  optcurve: true            # potrace: optimize curves
+
+build:
+  mode: "compose"           # "compose" = synthesize 11172 syllables from jamo,
+                            # "direct" = only emit glyphs the user wrote
+  # Glyph-drawing region inside the em-square.
+  # 50-unit padding on left/right keeps a small sidebearing so adjacent
+  # syllables don't kiss. Y starts at baseline (0) and rises to ~cap height
+  # (750) so every syllable shares the same vertical reference.
+  glyph_em_box: [50, 0, 950, 750]
+
+  # Light per-syllable placement variation so 11172 composed glyphs don't
+  # look mechanically identical. Deterministic: same syllable always
+  # produces the same wobble (seeded by the syllable's codepoint).
+  jitter:
+    enabled: true
+    position_strength: 0.015   # ±1.5% of each box dimension
+    scale_strength: 0.025      # ±2.5% scale variation per component
+
+paths:
+  templates_dir: "templates"
+  input_dir: "input"
+  work_dir: "work"
+  output_dir: "output"

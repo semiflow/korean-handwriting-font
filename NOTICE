@@ -1,0 +1,24 @@
+Korean Handwriting Font Pipeline (khfont)
+Copyright 2026 semiflow
+
+This product includes software developed by semiflow.
+
+This project uses the following open-source libraries:
+  - fontTools — https://github.com/fonttools/fonttools (MIT License)
+  - defcon — https://github.com/robotools/defcon (MIT License)
+  - ufo2ft — https://github.com/googlefonts/ufo2ft (MIT License)
+  - OpenCV — https://github.com/opencv/opencv (Apache 2.0)
+  - NumPy — https://github.com/numpy/numpy (BSD)
+  - Pillow — https://github.com/python-pillow/Pillow (HPND)
+  - ReportLab — https://www.reportlab.com (BSD)
+  - PyMuPDF — https://github.com/pymupdf/PyMuPDF (AGPL)
+  - PyYAML — https://github.com/yaml/pyyaml (MIT)
+
+And the following external CLI tool:
+  - potrace — https://potrace.sourceforge.net/ (GPL v2)
+    Note: potrace is invoked as a subprocess; its GPL license applies
+    to potrace itself, not to this project. Users should install potrace
+    separately.
+
+A handwriting font produced by this pipeline is the copyright of the
+person whose handwriting it captures, not the author of this software.
